@@ -1,0 +1,38 @@
+{
+  "hemostatic_salve": {
+    "id": "hemostatic_salve",
+    "name": "Hemostatic Salve",
+    "category": "Recovery",
+    "hp_restore": 75,
+    "ep_restore": 0,
+    "cleanses": ["bleeding"],
+    "icon": "icon_salve",
+    "vfx": "heal_sparkle",
+    "sfx": "heal",
+    "description": "Coagulant botanical balm from Ashen Refuge. Restores 75 HP and seals Bleeding wounds."
+  },
+  "adrenal_tonic": {
+    "id": "adrenal_tonic",
+    "name": "Adrenal Tonic",
+    "category": "Recovery",
+    "hp_restore": 0,
+    "ep_restore": 42,
+    "cleanses": [],
+    "icon": "icon_tonic",
+    "vfx": "heal_sparkle",
+    "sfx": "heal",
+    "description": "Concentrated stimulant extract brewed from tundra roots. Restores 42 EP immediately."
+  },
+  "cryo_antidote": {
+    "id": "cryo_antidote",
+    "name": "Thermal Ampoule",
+    "category": "Support",
+    "hp_restore": 35,
+    "ep_restore": 12,
+    "cleanses": ["frostbite", "bleeding"],
+    "icon": "icon_antidote",
+    "vfx": "heal_sparkle",
+    "sfx": "heal",
+    "description": "Exothermic saline injector that neutralizes cryogenic toxins. Cures Frostbite & Bleeding, +35 HP, +12 EP."
+  }
+}

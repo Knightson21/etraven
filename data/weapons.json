@@ -1,0 +1,15 @@
+{
+  "frontier_blade": {
+    "id": "frontier_blade",
+    "name": "Frontier Broadsword",
+    "category": "Sword",
+    "rarity": "Standard Issue",
+    "attack_bonus": 14,
+    "crit_bonus": 0.04,
+    "speed_bonus": 2,
+    "part_break_bonus": 1.1,
+    "passive_name": "Balanced Guard",
+    "passive_description": "Defending restores +8 EP and sharpens counter-readiness (+15% next attack damage).",
+    "description": "Tempered high-carbon alloy blade forged in Ashen Refuge to cleave mineralized chitin and dense hide."
+  }
+}

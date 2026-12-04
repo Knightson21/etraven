@@ -1,0 +1,195 @@
+{
+  "frostfang": {
+    "id": "frostfang",
+    "species_name": "Frostfang",
+    "classification": "Cryo-Lupine Canid (Etraven-IV)",
+    "threat_rank": "Threat Rank II — Swift Predator",
+    "habitat": "Frozen Forest",
+    "background": "frozen_forest_bg",
+    "ecological_niche": "Pack & Territorial Pursuit Predator",
+    "diet": "Carnivorous (tundra megafauna & stragglers)",
+    "temperament": "Aggressive; intensifies assault when wounded",
+    "anatomy": "Lean muscular quadruped with translucent keratin-ice fangs, heat-absorbing dorsal vascular fins, and dewclaw spurs.",
+    "biological_adaptations": "Specialized sub-mandibular glands secrete endothermic cryo-saliva that rapidly draws heat from tissue on bite contact, causing localized Frostbite.",
+    "ai_archetype": "frostfang_predator",
+    "level": 5,
+    "max_hp": 290,
+    "max_ep": 85,
+    "stats": {
+      "STR": 15,
+      "AGI": 17,
+      "VIT": 12,
+      "INT": 9,
+      "WIS": 10,
+      "LCK": 11
+    },
+    "base_attack": 23,
+    "base_defense": 12,
+    "base_speed": 21,
+    "weaknesses": ["Slash", "Heavy Impact"],
+    "resistances": ["Cryo"],
+    "body_part": {
+      "id": "cryo_glands",
+      "name": "Frost Fangs & Dorsal Glands",
+      "max_hp": 85,
+      "break_effect": "Ruptures sub-mandibular cryo-glands: Frostbite Bite deals 25% less damage and no longer inflicts Frostbite.",
+      "bonus_drop": "Ruptured Cryo-Gland"
+    },
+    "material_drops": [
+      "Frostfang Pelt",
+      "Serrated Ice-Keratin Fang",
+      "Endothermic Gland Sac"
+    ],
+    "moves": {
+      "rending_lunge": {
+        "id": "rending_lunge",
+        "name": "Rending Lunge",
+        "damage_multiplier": 1.0,
+        "ep_cost": 0,
+        "crit_bonus": 0.05,
+        "animation": "attack",
+        "vfx": "slash_arc",
+        "sfx": "slash",
+        "heavy_hit": false,
+        "status_effect": {
+          "id": "bleeding",
+          "name": "Bleeding",
+          "chance": 0.25,
+          "duration": 2,
+          "dot_damage": 8,
+          "description": "Lacerated capillaries deal 8 damage at turn start."
+        }
+      },
+      "cryo_bite": {
+        "id": "cryo_bite",
+        "name": "Cryo-Venom Bite",
+        "damage_multiplier": 1.48,
+        "ep_cost": 16,
+        "crit_bonus": 0.1,
+        "animation": "bite",
+        "vfx": "bite_fangs",
+        "sfx": "bite",
+        "heavy_hit": true,
+        "requires_intact_part_for_status": true,
+        "status_effect": {
+          "id": "frostbite",
+          "name": "Frostbite",
+          "chance": 0.75,
+          "duration": 2,
+          "dot_damage": 10,
+          "spd_multiplier": 0.8,
+          "description": "Endothermic secretion chills muscles: -20% SPD and 10 damage/turn."
+        }
+      },
+      "predator_frenzy": {
+        "id": "predator_frenzy",
+        "name": "Feral Pounce",
+        "damage_multiplier": 1.25,
+        "hits": 2,
+        "hit_multiplier": 0.68,
+        "ep_cost": 18,
+        "crit_bonus": 0.08,
+        "animation": "attack",
+        "vfx": "frost_burst",
+        "sfx": "rapid_hit",
+        "heavy_hit": true
+      }
+    },
+    "portrait_icon": "icon_frostfang",
+    "sprite_dir": "monsters/frostfang"
+  },
+  "carapax": {
+    "id": "carapax",
+    "species_name": "Carapax",
+    "classification": "Mineralized Chitin Quadruped (Etraven-VII)",
+    "threat_rank": "Threat Rank III — Armored Juggernaut",
+    "habitat": "Ruined Outpost",
+    "background": "ruined_outpost_bg",
+    "ecological_niche": "Territorial Armored Browser & Scavenger",
+    "diet": "Omnivorous (mineral-rich roots, bone marrow, carrion)",
+    "temperament": "Defensive; fortifies chitin plates before delivering crushing counter-slams",
+    "anatomy": "Low-slung armored hexapod-quadruped hybrid encased in interlocking calcium-silicate chitin plates with hydraulic crusher forelimbs.",
+    "biological_adaptations": "Secreting mineralized resin along dorsal seams lets Carapax lock its plates into an impact-deflecting Shell Guard, redirecting kinetic shocks.",
+    "ai_archetype": "carapax_armored",
+    "level": 6,
+    "max_hp": 360,
+    "max_ep": 95,
+    "stats": {
+      "STR": 18,
+      "AGI": 9,
+      "VIT": 19,
+      "INT": 8,
+      "WIS": 12,
+      "LCK": 9
+    },
+    "base_attack": 25,
+    "base_defense": 18,
+    "base_speed": 13,
+    "weaknesses": ["Part Break", "Armor Penetration"],
+    "resistances": ["Light Slashes"],
+    "body_part": {
+      "id": "dorsal_carapace",
+      "name": "Dorsal Chitin Plate",
+      "max_hp": 105,
+      "break_effect": "Fractures mineralized dorsal armor: permanently reduces Carapax DEF by 30% and weakens Shell Guard.",
+      "bonus_drop": "Shattered Silicate Shell"
+    },
+    "material_drops": [
+      "Mineralized Chitin Plate",
+      "Crusher Forelimb Claw",
+      "Calcified Marrow Core"
+    ],
+    "moves": {
+      "crusher_swipe": {
+        "id": "crusher_swipe",
+        "name": "Crusher Claw",
+        "damage_multiplier": 1.05,
+        "ep_cost": 0,
+        "crit_bonus": 0.04,
+        "animation": "attack",
+        "vfx": "heavy_impact",
+        "sfx": "slash",
+        "heavy_hit": false
+      },
+      "shell_guard": {
+        "id": "shell_guard",
+        "name": "Shell Guard",
+        "damage_multiplier": 0.0,
+        "ep_cost": 14,
+        "animation": "shell_guard",
+        "vfx": "shield_aura",
+        "sfx": "guard",
+        "heavy_hit": false,
+        "self_buff": {
+          "id": "shell_guard",
+          "name": "Shell Guard",
+          "duration": 2,
+          "def_multiplier": 1.7,
+          "damage_reduction": 0.25,
+          "description": "Locked chitin plates: +70% DEF and -25% incoming damage for 2 turns."
+        }
+      },
+      "tectonic_slam": {
+        "id": "tectonic_slam",
+        "name": "Carapace Slam",
+        "damage_multiplier": 1.68,
+        "ep_cost": 20,
+        "crit_bonus": 0.06,
+        "animation": "heavy_slam",
+        "vfx": "heavy_impact",
+        "sfx": "heavy_slam",
+        "heavy_hit": true,
+        "status_effect": {
+          "id": "staggered",
+          "name": "Bruised",
+          "chance": 0.55,
+          "duration": 2,
+          "def_multiplier": 0.85,
+          "description": "Blunt impact trauma lowers DEF by 15% for 2 turns."
+        }
+      }
+    },
+    "portrait_icon": "icon_carapax",
+    "sprite_dir": "monsters/carapax"
+  }
+}

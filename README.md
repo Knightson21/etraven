@@ -9,8 +9,9 @@
 ## Quick Start
 
 ### Option 1 — Run Standalone Windows `.exe` (No Python Needed)
-- Download **`Etraven.exe`** (or **`Etraven-Windows-x64.zip`**) from the repository's **GitHub Releases** or **GitHub Actions** (`Build Windows Executable (.exe)` workflow artifacts), then double-click `Etraven.exe`.
-- Or build `dist\Etraven.exe` yourself on Windows by double-clicking `build_windows.bat` (or running `pyinstaller --clean --noconfirm etraven.spec`).
+- Download **`releases/Etraven.exe`** directly from GitHub (`https://github.com/Knightson21/etraven/raw/main/releases/Etraven.exe`) and double-click `Etraven.exe`.
+  *(If Windows SmartScreen appears because the executable is unsigned, click **More info → Run anyway**.)*
+- Or rebuild `dist\Etraven.exe` locally on Windows anytime by double-clicking `build_windows.bat` (or running `pyinstaller --clean --noconfirm etraven.spec`).
 
 ### Option 2 — Run from Python Source
 ```bash

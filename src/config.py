@@ -1,5 +1,6 @@
 """Global configuration constants for ÉTRAVEN (1280x720 2D Side-View)."""
 
+import sys
 from pathlib import Path
 
 GAME_TITLE = "ÉTRAVEN — Combat Prototype"
@@ -10,8 +11,16 @@ ASPECT_RATIO = VIRTUAL_WIDTH / VIRTUAL_HEIGHT
 TARGET_FPS = 60
 MAX_DT = 0.05  # Clamp delta time to prevent physics/animation jumps on lag spikes
 
+
+def get_resource_root() -> Path:
+    """Return bundled PyInstaller _MEIPASS directory when frozen, else project root."""
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)  # type: ignore[attr-defined]
+    return Path(__file__).resolve().parent.parent
+
+
 # Paths
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = get_resource_root()
 DATA_DIR = PROJECT_ROOT / "data"
 ASSETS_DIR = PROJECT_ROOT / "assets"
 SPRITES_DIR = ASSETS_DIR / "sprites"

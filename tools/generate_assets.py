@@ -1413,6 +1413,18 @@ def generate_icons() -> None:
     ]:
         make_icon(name, fn)
 
+    # Multi-size Windows application icon (etraven.ico)
+    ico_hi = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+    idraw = ImageDraw.Draw(ico_hi)
+    idraw.rounded_rectangle((12, 12, 244, 244), radius=46, fill=(24, 38, 62, 255), outline=(236, 178, 66, 255), width=12)
+    idraw.rounded_rectangle((24, 24, 232, 112), radius=34, fill=(255, 255, 255, 28))
+    # Frontier broadsword & ice fang emblem
+    draw_poly_outline(idraw, [(62, 194), (174, 52), (206, 46), (196, 86), (86, 210)], fill=(220, 234, 248, 255), width=10)
+    draw_poly_outline(idraw, [(46, 166), (102, 212), (86, 228), (34, 182)], fill=(236, 178, 66, 255), width=8)
+    draw_poly_outline(idraw, [(66, 62), (104, 108), (74, 122)], fill=(116, 222, 248, 255), width=8)
+    draw_poly_outline(idraw, [(188, 138), (212, 198), (156, 176)], fill=(238, 126, 56, 255), width=8)
+    ico_hi.save(ICONS / "etraven.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
+
 
 # ======================================================================
 # 7. SYNTHESIZED WAV AUDIO SFX

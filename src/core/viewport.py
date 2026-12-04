@@ -2,17 +2,28 @@
 
 from __future__ import annotations
 
+import sys
 from typing import Tuple
 
 import pygame
 
-from src.config import GAME_TITLE, VIRTUAL_HEIGHT, VIRTUAL_SIZE, VIRTUAL_WIDTH
+from src.config import GAME_TITLE, ICONS_DIR, VIRTUAL_HEIGHT, VIRTUAL_SIZE, VIRTUAL_WIDTH
+
+
+def _enable_windows_dpi_awareness() -> None:
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.user32.SetProcessDPIAware()
+        except Exception:
+            pass
 
 
 class Viewport:
     """Renders all gameplay onto a fixed 1280x720 surface and scales cleanly to any window."""
 
     def __init__(self, start_fullscreen: bool = False) -> None:
+        _enable_windows_dpi_awareness()
         self.virtual_size: Tuple[int, int] = VIRTUAL_SIZE
         self.fullscreen: bool = start_fullscreen
         self.windowed_size: Tuple[int, int] = VIRTUAL_SIZE
@@ -22,6 +33,12 @@ class Viewport:
         self.scale: float = 1.0
         self._recalculate_layout()
         pygame.display.set_caption(GAME_TITLE)
+        icon_path = ICONS_DIR / "icon_attack.png"
+        if icon_path.exists():
+            try:
+                pygame.display.set_icon(pygame.image.load(str(icon_path)))
+            except pygame.error:
+                pass
 
     def _create_display(self, size: Tuple[int, int], fullscreen: bool) -> pygame.Surface:
         if fullscreen:

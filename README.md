@@ -8,6 +8,11 @@
 
 ## Quick Start
 
+### Option 1 — Run Standalone Windows `.exe` (No Python Needed)
+- Download **`Etraven.exe`** (or **`Etraven-Windows-x64.zip`**) from the repository's **GitHub Releases** or **GitHub Actions** (`Build Windows Executable (.exe)` workflow artifacts), then double-click `Etraven.exe`.
+- Or build `dist\Etraven.exe` yourself on Windows by double-clicking `build_windows.bat` (or running `pyinstaller --clean --noconfirm etraven.spec`).
+
+### Option 2 — Run from Python Source
 ```bash
 pip install -r requirements.txt
 python3 main.py
